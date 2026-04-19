@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KINOKO SIGNAL - 仮想通貨シグナルスコアリングツール。重要なニュースだけを自動フィルタリング。">
+  <title>KINOKO SIGNAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="crypto-overlay"></div>
+  <!-- ── ハンバーガーメニュー ── -->
+  <div id="menu-overlay" aria-hidden="true"></div>
+  <nav id="side-menu" aria-label="ガイドメニュー" role="dialog" aria-modal="true" hidden>
+    <button id="menu-close" aria-label="メニューを閉じる">&times;</button>
+    <h2 class="menu-title">📖 見方ガイド</h2>
+
+    <div class="menu-section">
+      <h3 class="menu-heading">🔥 重要度スコア</h3>
+      <p class="menu-body">市場への影響の大きさを数値で表します。スコアが高いほど重要なニュースです。</p>
+      <div class="menu-table">
+        <div class="menu-row"><span class="menu-tag warn">🔥 HIGH</span><span>スコア8以上 → 要注目</span></div>
+        <div class="menu-row"><span class="menu-tag cyan">⚡ MID</span><span>スコア5以上 → 参考情報</span></div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <h3 class="menu-heading">🏛 信用度</h3>
+      <p class="menu-body">情報の信頼性を A / B / C で評価します。</p>
+      <div class="menu-table">
+        <div class="menu-row"><span class="menu-tag neon">A</span><span>公式発表（プロジェクト・取引所）</span></div>
+        <div class="menu-row"><span class="menu-tag cyan">B</span><span>影響力ある人物の発言</span></div>
+        <div class="menu-row"><span class="menu-tag muted">C</span><span>出所不明・要追加確認</span></div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <h3 class="menu-heading">⚠ リスク</h3>
+      <p class="menu-body">ハッキング・詐欺・訴訟などの危険情報を検出します。</p>
+      <div class="menu-table">
+        <div class="menu-row"><span class="menu-tag danger">⚠ 高</span><span>hack / exploit / scam / lawsuit /
+            delist</span></div>
+        <div class="menu-row"><span class="menu-tag neon">✓ 低</span><span>上記ワードなし</span></div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <h3 class="menu-heading">🚥 ステータス</h3>
+      <div class="menu-table">
+        <div class="menu-row"><span class="menu-tag neon">v6</span><span>マーケット感度分析対応</span></div>
+      </div>
+    </div>
+
+    <p class="menu-footer">KINOKO SIGNAL v5</p>
+  </nav>
+
+  <header>
+    <div id="header-inner">
+      <div id="header-text">
+        <h1 id="site-title"><span class="horus">𓁿</span> <span class="hiero-text">𓎡𓇋𓈖𓍯𓎡𓍯 𓋴𓇋𓎼𓈖𓄿𓃭</span> <span class="horus">𓁿</span></h1>
+        <p id="site-subtitle">KINOKO SIGNAL · crypto intel</p>
+      </div>
+      <button id="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="side-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 市場トレンドバー -->
+    <div id="trend-bar" aria-live="polite">
+      <div id="trend-main">
+        <span id="trend-label">市場：—</span>
+        <span id="trend-detail"></span>
+      </div>
+      <div id="regional-heat-bar">
+        <div class="heat-item"><span>🌍 Global:</span> <span id="heat-global-val">—</span></div>
+        <div class="heat-item"><span>🇯🇵 Japan:</span> <span id="heat-japan-val">—</span></div>
+      </div>
+    </div>
+
+    <!-- 市場感度インサイト -->
+    <div id="market-insight" hidden>
+      <span class="insight-icon">🔍</span>
+      <span id="insight-text">分析中...</span>
+    </div>
+
+    <!-- 監視銘柄設定 (メイン欄) -->
+    <section id="monitoring-config">
+      <div class="config-label">MONITORING ASSETS</div>
+      <div id="coin-settings-wrap">
+        <input type="text" id="coin-input" placeholder="例: BTC, ETH, SOL">
+        <button id="save-coins-btn">UPDATE</button>
+      </div>
+    </section>
+
+    <section id="controls">
+      <div id="threshold-wrap">
+        <label for="threshold-input">MIN SCORE</label>
+        <input type="number" id="threshold-input" value="5" min="1" max="20">
+      </div>
+      <button id="run-btn">SCAN</button>
+    </section>
+
+    <section id="stats-bar">
+      <span id="stat-total">TOTAL: —</span>
+      <span id="stat-passed">PASSED: —</span>
+      <span id="stat-risk"></span>
+    </section>
+
+    <section id="signal-list" aria-label="シグナル一覧">
+      <p id="placeholder">「SCAN」を押してシグナルをスキャン</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>KINOKO SIGNAL &copy; 2025 · local only · no tracking</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
